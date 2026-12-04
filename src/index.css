@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090f16;
+  --color-slate-deep: #0f172a;
+  --color-blueprint: #0ea5e9;
+  --color-amber-precision: #d97706;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+/* Blueprint architectural engineering grid */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native dialog modal transitions */
+dialog.vaayu-dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 54rem);
+  max-height: 90dvh;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.22s ease-out,
+    display 0.22s ease-out,
+    overlay 0.22s ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.vaayu-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.vaayu-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+dialog.vaayu-dialog::backdrop {
+  background: rgba(9, 15, 22, 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition:
+    opacity 0.22s ease-out,
+    display 0.22s ease-out,
+    overlay 0.22s ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.vaayu-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.vaayu-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* 21st.dev UI Animations */
+@keyframes vaayu-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  50%, 100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes vaayu-spin-beam {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vaayu-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.vaayu-shimmer-sweep {
+  animation: vaayu-shimmer 4.5s ease-in-out infinite;
+}
+
+.vaayu-border-beam-ring {
+  padding: 1.5px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.vaayu-border-beam {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    #f59e0b 300deg,
+    #38bdf8 340deg,
+    transparent 360deg
+  );
+  animation: vaayu-spin-beam 8s linear infinite;
+}
+
+.vaayu-marquee-track {
+  animation: vaayu-marquee 32s linear infinite;
+}
+
+.vaayu-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  dialog.vaayu-dialog,
+  dialog.vaayu-dialog::backdrop {
+    transition: none;
+  }
+  .vaayu-shimmer-sweep,
+  .vaayu-border-beam,
+  .vaayu-marquee-track {
+    animation: none;
+  }
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
