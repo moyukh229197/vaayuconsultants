@@ -38,7 +38,7 @@ export function CareersPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <span className="font-mono text-xs font-semibold tracking-widest text-amber-700 uppercase">
-              Careers at Vaayu.com
+              Careers at Vaayu Consultants
             </span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
               Build, Begin &amp; Elevate Your Engineering Career.

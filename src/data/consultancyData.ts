@@ -476,7 +476,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'Corporate Headquarters & Structural Design Hub',
     address: 'Vaayu Tower, Plot 42, Financial District, Nanakramguda, Hyderabad 500032',
     phone: '+91 40 4912 8800',
-    email: 'consult@vaayu.com',
+    email: 'consult@vaayuconsultants.com',
     coordinates: '17.4165° N, 78.3422° E',
   },
   {
@@ -486,7 +486,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'BIM Digital Twin & Metro Systems Center',
     address: 'Level 14, Horizon Business Park, Outer Ring Road, Bengaluru 560103',
     phone: '+91 80 4120 7400',
-    email: 'bim.india@vaayu.com',
+    email: 'bim.india@vaayuconsultants.com',
     coordinates: '12.9279° N, 77.6762° E',
   },
   {
@@ -496,7 +496,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'Highways, Rail & Tunneling Directorate',
     address: 'Tower B, Cyber Greens, DLF Phase III, Gurugram 122002',
     phone: '+91 124 468 9200',
-    email: 'north@vaayu.com',
+    email: 'north@vaayuconsultants.com',
     coordinates: '28.4950° N, 77.0895° E',
   },
   {
@@ -506,7 +506,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'MENA Infrastructure & Urban Advisory',
     address: 'Office 1904, Boulevard Plaza Tower 1, Downtown Dubai, UAE',
     phone: '+971 4 519 4200',
-    email: 'mena@vaayu.com',
+    email: 'mena@vaayuconsultants.com',
     coordinates: '25.1972° N, 55.2744° E',
   },
   {
@@ -516,7 +516,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'European Bridges & Rail Engineering Studio',
     address: '60 Gracechurch Street, Monument, London EC3V 0HR, UK',
     phone: '+44 20 7946 0821',
-    email: 'uk@vaayu.com',
+    email: 'uk@vaayuconsultants.com',
     coordinates: '51.5112° N, 0.0858° W',
   },
   {
@@ -526,7 +526,7 @@ export const OFFICES: OfficeLocation[] = [
     role: 'ANZ Transport & Renewables Practice',
     address: 'Level 19, 100 Arthur Street, North Sydney NSW 2060, Australia',
     phone: '+61 2 8015 3900',
-    email: 'anz@vaayu.com',
+    email: 'anz@vaayuconsultants.com',
     coordinates: '33.8390° S, 151.2073° E',
   },
 ];

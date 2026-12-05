@@ -62,7 +62,7 @@ export function Footer() {
                 {[
                   { label: 'Services Lifecycle', to: '/services' },
                   { label: 'Featured Projects', to: '/projects' },
-                  { label: 'About Vaayu', to: '/about' },
+                  { label: 'About Vaayu Consultants', to: '/about' },
                   { label: 'Engineering Careers', to: '/careers' },
                   { label: 'RFP & Tender Desk', to: '/contact' },
                 ].map((link) => (
@@ -95,8 +95,8 @@ export function Footer() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-                  <a href="mailto:consult@vaayu.com" className="hover:text-white">
-                    consult@vaayu.com
+                  <a href="mailto:consult@vaayuconsultants.com" className="hover:text-white">
+                    consult@vaayuconsultants.com
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
@@ -116,9 +116,9 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Vaayu Engineering Consultants Pvt. Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Vaayu Consultants Pvt. Ltd. All rights reserved.</p>
           <p className="font-mono text-slate-500">
-            VAAYU.COM • PRECISION INFRASTRUCTURE ENGINEERING
+            VAAYU CONSULTANTS • PRECISION INFRASTRUCTURE ENGINEERING
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
-# Vaayu.com — Website Architecture & Implementation Plan
+# Vaayu Consultants — Website Architecture & Implementation Plan
 
-A comprehensive multidisciplinary civil engineering & infrastructure consultancy web platform for **Vaayu Engineering Consultants (`Vaayu.com`)**, modeled after [Aarvee Associates (`aarvee.com`)](https://www.aarvee.com/) and built with **React, TypeScript, Tailwind CSS v4, and Motion (`motion/react`)**.
+A comprehensive multidisciplinary civil engineering & infrastructure consultancy web platform for **Vaayu Consultants**, modeled after [Aarvee Associates (`aarvee.com`)](https://www.aarvee.com/) and built with **React, TypeScript, Tailwind CSS v4, and Motion (`motion/react`)**.
 
 ## Key Architecture
 - **Routes:** `/` (Home), `/sectors`, `/services`, `/projects`, `/about`, `/careers`, `/contact`

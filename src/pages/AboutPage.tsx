@@ -36,13 +36,13 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <span className="font-mono text-xs font-semibold tracking-widest text-amber-700 uppercase">
-              About Vaayu Engineering Consultants
+              About Vaayu Consultants
             </span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
               Three Decades of Multidisciplinary Civil Engineering Precision.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Founded on a project-first philosophy, Vaayu.com unites structural analysts, highway
+              Founded on a project-first philosophy, Vaayu Consultants unites structural analysts, highway
               planners, geotechnical specialists, and BIM technologists to deliver resilient
               infrastructure across 18 countries.
             </p>

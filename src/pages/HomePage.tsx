@@ -75,7 +75,7 @@ export function HomePage() {
                 Every Corridor &amp; Structure Deserves Precision Beyond Compliance.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
-                Modeled on global multidisciplinary consultancy standards, Vaayu integrates
+                Modeled on global multidisciplinary consultancy standards, Vaayu Consultants integrates
                 geotechnical foresight, structural resilience, and digital twin automation from day
                 one. Our 2,400+ specialists operate across 18 countries, turning complex terrain and
                 dense urban constraints into enduring public assets.
@@ -112,7 +112,7 @@ export function HomePage() {
                   to="/about"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-amber-700"
                 >
-                  <span>Discover Vaayu’s Leadership &amp; Governance</span>
+                  <span>Discover Vaayu Consultants’ Leadership &amp; Governance</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -569,7 +569,7 @@ export function HomePage() {
             <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <span className="font-mono text-xs font-semibold tracking-widest text-amber-400 uppercase">
-                  Partner With Vaayu.com
+                  Partner With Vaayu Consultants
                 </span>
                 <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
                   Ready to Engineer Your Next Infrastructure Milestone?

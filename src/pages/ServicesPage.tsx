@@ -18,7 +18,7 @@ export function ServicesPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-300">
               Whether acting as Detailed Design Consultant (DDC), Independent Engineer, or BIM Lead,
-              Vaayu combines analytical rigor with constructability-first engineering.
+              Vaayu Consultants combines analytical rigor with constructability-first engineering.
             </p>
           </Reveal>
         </div>
