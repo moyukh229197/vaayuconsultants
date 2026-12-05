@@ -45,7 +45,7 @@ export function CareersPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               Work alongside principal bridge designers, metro tunneling veterans, and BIM
-              architects shaping landmark corridors across Asia, the Middle East, UK, and Australia.
+              architects shaping landmark corridors across India.
             </p>
           </Reveal>
 
@@ -56,8 +56,8 @@ export function CareersPage() {
                 desc: 'Sponsored MIDAS, PLAXIS, Civil 3D, and ISO 19650 BIM certification tracks.',
               },
               {
-                title: 'Global Mobility',
-                desc: 'Cross-border secondments across Hyderabad, Bengaluru, Dubai, London, and Sydney.',
+                title: 'Pan-India Mobility',
+                desc: 'Cross-studio opportunities across Hyderabad, Bengaluru, Delhi NCR, Mumbai, Chennai, and Kolkata.',
               },
               {
                 title: 'Research & Innovation',

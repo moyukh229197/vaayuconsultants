@@ -17,12 +17,12 @@ const HERO_QUICK_SECTORS = SECTORS.slice(0, 4);
 const MARQUEE_CODES = [
   { code: 'IRC:112 / IRC:37', title: 'Highways & Prestressed Bridges' },
   { code: 'ISO 19650-2', title: 'Federated BIM Common Data Environment' },
-  { code: 'AASHTO LRFD', title: 'North American Bridge & Highway Specs' },
-  { code: 'EUROCODE 2 & 3', title: 'Composite Steel & Seismic Design' },
-  { code: 'RDSO / EN 1991-2', title: '320 km/h High-Speed Rail Dynamics' },
-  { code: 'ASCE 7 / ACI 318', title: 'Tall Building Wind & Seismic Core' },
-  { code: 'ICOLD / CWC', title: 'Pumped Hydro & Dam Spillway Safety' },
-  { code: 'BS 5400 / DMRB', title: 'UK Infrastructure & Tunnel Compliance' },
+  { code: 'MoRTH / IRC:SP:84', title: 'National Expressway & NHAI Specs' },
+  { code: 'IS 456 / IS 1893', title: 'Seismic & Structural Concrete Design' },
+  { code: 'RDSO / IRS', title: 'High-Speed Rail & Metro Viaducts' },
+  { code: 'NBCC / IGBC', title: 'Tall Buildings & Green Urban Campuses' },
+  { code: 'CWC / CPHEEO', title: 'Pumped Hydro & Urban Water Security' },
+  { code: 'EUROCODE / AASHTO', title: 'Benchmark Structural Reference Codes' },
 ];
 
 export function HeroSection() {
@@ -122,7 +122,7 @@ export function HeroSection() {
             <BlurFade delay={0.18} yOffset={16}>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 From bankable DPRs and 320 km/h rail viaducts to long-span cable-stayed bridges
-                and net-zero towers, Vaayu Consultants delivers ISO 19650 BIM precision across 18 countries.
+                and net-zero towers, Vaayu Consultants delivers ISO 19650 BIM precision across 26 Indian states.
               </p>
             </BlurFade>
 
@@ -167,7 +167,7 @@ export function HeroSection() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Layers className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  <span>2,400+ Engineers Globally</span>
+                  <span>2,400+ Engineers Across India</span>
                 </span>
               </div>
             </BlurFade>

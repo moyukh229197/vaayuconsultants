@@ -80,7 +80,7 @@ export function Footer() {
 
             <div className="col-span-2 sm:col-span-1">
               <h2 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                Global HQ
+                Corporate HQ
               </h2>
               <ul className="mt-4 space-y-3 text-sm text-slate-400">
                 <li className="flex items-start gap-2.5">
@@ -101,7 +101,7 @@ export function Footer() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Globe2 className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-                  <span>India • UAE • UK • Australia</span>
+                  <span>Pan-India • 6 Regional Hubs</span>
                 </li>
               </ul>
               <Link

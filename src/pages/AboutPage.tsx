@@ -44,7 +44,7 @@ export function AboutPage() {
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
               Founded on a project-first philosophy, Vaayu Consultants unites structural analysts, highway
               planners, geotechnical specialists, and BIM technologists to deliver resilient
-              infrastructure across 18 countries.
+              infrastructure across 26 Indian states and union territories.
             </p>
           </Reveal>
 
@@ -122,11 +122,11 @@ export function AboutPage() {
             </div>
           </div>
 
-          {/* Global Offices */}
+          {/* Pan-India Offices */}
           <div className="mt-20">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-sky-700 uppercase">
               <Globe2 className="h-4 w-4" aria-hidden="true" />
-              <span>Global Delivery Centers</span>
+              <span>Pan-India Delivery Centers</span>
             </div>
             <h2 className="mt-2 font-display text-3xl font-bold text-slate-900">
               Regional Offices &amp; Engineering Studios

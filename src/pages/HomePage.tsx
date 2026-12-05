@@ -75,9 +75,9 @@ export function HomePage() {
                 Every Corridor &amp; Structure Deserves Precision Beyond Compliance.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
-                Modeled on global multidisciplinary consultancy standards, Vaayu Consultants integrates
+                Modeled on benchmark multidisciplinary consultancy standards, Vaayu Consultants integrates
                 geotechnical foresight, structural resilience, and digital twin automation from day
-                one. Our 2,400+ specialists operate across 18 countries, turning complex terrain and
+                one. Our 2,400+ specialists operate across 26 Indian states, turning complex terrain and
                 dense urban constraints into enduring public assets.
               </p>
 
@@ -561,7 +561,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. GLOBAL FOOTPRINT & CTA */}
+      {/* 8. PAN-INDIA FOOTPRINT & CTA */}
       <section className="border-t border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-obsidian to-slate-900 p-8 text-white shadow-2xl sm:p-12">
@@ -576,8 +576,8 @@ export function HomePage() {
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
                   Connect with our sector directors for DPR proposals, proof-checking mandates,
-                  BIM coordination, or Authority’s Engineer assignments across Asia, Middle East,
-                  Europe, and ANZ.
+                  BIM coordination, or Authority’s Engineer assignments across India’s national
+                  highways, metro networks, and urban infrastructure corridors.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
