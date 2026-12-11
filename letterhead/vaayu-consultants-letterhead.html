@@ -3,22 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vaayu Consultants — Geometric Solid-Color A4 Letterhead</title>
+    <title>Vaayu Consultants — Official A4 Letterhead</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --navy: #0f172a;
-        --cobalt: #0284c7;
-        --amber: #f59e0b;
-        --orange: #ea580c;
-        --teal: #0d9488;
-        --ink: #1e293b;
-        --muted: #475569;
+        --orange: #f58220;
+        --charcoal: #27272a;
+        --ink: #334155;
+        --muted: #52525b;
+        --rule: #cbd5e1;
       }
 
       * {
@@ -34,14 +32,14 @@
       body {
         margin: 0;
         padding: 0;
-        background: #cbd5e1;
+        background: #e2e8f0;
         color: var(--ink);
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      /* Screen toolbar */
+      /* Screen-only Toolbar */
       .toolbar {
         position: sticky;
         top: 0;
@@ -51,7 +49,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        background: var(--navy);
+        background: #18181b;
         color: #ffffff;
         padding: 12px 24px;
         font-size: 13px;
@@ -64,13 +62,12 @@
       }
 
       .toolbar-badge {
-        font-family: 'JetBrains Mono', monospace;
         font-size: 11px;
         padding: 3px 10px;
-        border-radius: 4px;
-        background: var(--amber);
-        color: #020617;
-        font-weight: 600;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #ffffff;
+        font-weight: 700;
       }
 
       .toolbar-actions {
@@ -81,8 +78,8 @@
 
       .btn {
         cursor: pointer;
-        border: 1px solid #334155;
-        background: #1e293b;
+        border: 1px solid #3f3f46;
+        background: #27272a;
         color: #ffffff;
         padding: 8px 14px;
         border-radius: 6px;
@@ -92,20 +89,20 @@
       }
 
       .btn:hover {
-        background: #334155;
+        background: #3f3f46;
       }
 
       .btn-primary {
-        background: var(--cobalt);
-        border-color: var(--cobalt);
+        background: var(--orange);
+        border-color: var(--orange);
         color: #ffffff;
       }
 
       .btn-primary:hover {
-        background: #0369a1;
+        background: #ea580c;
       }
 
-      /* A4 Sheet */
+      /* A4 Page Canvas */
       .sheet-wrap {
         padding: 28px 16px 48px;
         display: flex;
@@ -117,15 +114,15 @@
         width: 210mm;
         height: 297mm;
         background: #ffffff;
-        box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+        box-shadow: 0 24px 50px -12px rgba(24, 24, 27, 0.25);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         overflow: hidden;
       }
 
-      /* Full-bleed Solid Geometric Background SVG (Header + Footer Shapes) */
-      .geo-art {
+      /* Corner Interlocking Rings Artwork Layer */
+      .rings-art {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -134,37 +131,41 @@
         z-index: 1;
       }
 
-      /* Header Content Layer */
+      /* Top Right Logo Header */
       .lh-header {
         position: relative;
         z-index: 2;
-        padding: 12.5mm 14mm 8mm 14mm;
+        padding: 16mm 20mm 0 36mm;
         display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 8mm;
+        flex-direction: column;
+        align-items: flex-end;
       }
 
       .brand-lockup {
         display: flex;
         align-items: center;
-        gap: 3.2mm;
-        padding-top: 2mm;
+        gap: 3.5mm;
       }
 
       .brand-icon {
-        width: 13mm;
-        height: 13mm;
+        width: 12mm;
+        height: 12mm;
         flex-shrink: 0;
       }
 
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+
       .brand-name {
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 14.5pt;
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.02em;
-        color: var(--navy);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12.2pt;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        line-height: 1.08;
+        color: var(--charcoal);
       }
 
       .brand-name span {
@@ -172,176 +173,218 @@
       }
 
       .brand-sub {
-        margin-top: 1.3mm;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.4pt;
-        font-weight: 600;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: var(--cobalt);
-      }
-
-      .hq-details {
-        text-align: right;
+        margin-top: 1mm;
+        font-family: 'Montserrat', sans-serif;
         font-size: 7.4pt;
-        line-height: 1.46;
-        color: #f8fafc;
-        max-width: 76mm;
-        padding-top: 0.5mm;
-      }
-
-      .hq-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.8pt;
-        font-weight: 600;
-        letter-spacing: 0.14em;
+        font-weight: 700;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: #fbbf24;
-        margin-bottom: 1mm;
+        color: var(--muted);
       }
 
-      .hq-details strong {
-        color: #ffffff;
-        font-weight: 600;
+      .header-rule {
+        width: 100%;
+        height: 1.2px;
+        background: var(--rule);
+        margin-top: 10mm;
       }
 
-      /* Body Area (Pure Clean White Space) */
+      /* Two-Column Editorial Letter Body */
       .lh-body {
         position: relative;
         z-index: 2;
         flex: 1;
-        padding: 14mm 18mm 10mm 22mm;
-        display: flex;
-        flex-direction: column;
-        font-size: 10.1pt;
-        line-height: 1.62;
-        color: var(--ink);
+        padding: 16mm 22mm 10mm 16mm;
+        display: grid;
+        grid-template-columns: 48mm 1fr;
+        column-gap: 11mm;
       }
 
       .lh-body[contenteditable='true']:focus {
-        outline: 1.5px dashed var(--cobalt);
+        outline: 1.5px dashed rgba(245, 130, 32, 0.45);
         outline-offset: 4px;
       }
 
-      .meta-row {
+      /* Left Sidebar Column (Right-Aligned per Reference) */
+      .side-col {
+        text-align: right;
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 4.5mm;
-        border-bottom: 2px solid var(--navy);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 8.5pt;
+        flex-direction: column;
+        gap: 12mm;
+        padding-top: 1mm;
+      }
+
+      .side-label {
+        font-size: 9pt;
+        font-weight: 600;
+        color: var(--charcoal);
+        margin-bottom: 1.2mm;
+      }
+
+      .side-name {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 9.8pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--orange);
+        line-height: 1.25;
+      }
+
+      .side-role {
+        font-size: 8.2pt;
+        font-weight: 500;
+        color: var(--charcoal);
+        margin-bottom: 3mm;
+      }
+
+      .side-meta {
+        font-size: 7.7pt;
+        line-height: 1.55;
         color: var(--muted);
       }
 
-      .meta-row strong {
-        color: var(--navy);
+      .side-meta strong {
+        color: var(--orange);
+        font-weight: 700;
       }
 
-      .addressee {
-        margin-top: 7mm;
-        font-size: 10pt;
-        line-height: 1.5;
+      .side-date-label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 0.8mm;
+      }
+
+      .side-date-val {
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: var(--charcoal);
+      }
+
+      /* Right Main Letter Column */
+      .main-col {
+        display: flex;
+        flex-direction: column;
+        font-size: 9.7pt;
+        line-height: 1.72;
+        color: var(--ink);
+      }
+
+      .salutation {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10.2pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--charcoal);
+        margin-bottom: 4.5mm;
+        letter-spacing: 0.02em;
       }
 
       .subject-line {
-        margin-top: 6mm;
-        padding: 3.2mm 4.5mm;
-        background: #f1f5f9;
-        border-left: 4.5px solid var(--orange);
         font-weight: 700;
-        font-size: 10pt;
-        color: var(--navy);
+        font-size: 9.6pt;
+        color: var(--charcoal);
+        margin-bottom: 4.5mm;
+        padding-left: 3.5mm;
+        border-left: 3px solid var(--orange);
       }
 
-      .letter-prose {
-        margin-top: 6mm;
-      }
-
-      .letter-prose p {
-        margin: 0 0 4.2mm;
-        text-align: justify;
+      .prose p {
+        margin: 0 0 4.8mm;
+        text-align: left;
       }
 
       .signature-block {
-        margin-top: auto;
-        padding-top: 6mm;
+        margin-top: 8mm;
       }
 
-      .sig-closing {
-        font-weight: 600;
-        color: var(--navy);
-      }
-
-      .sig-space {
-        height: 12mm;
-      }
-
-      .sig-bar {
-        width: 48mm;
-        height: 3px;
-        background: var(--amber);
-        margin-bottom: 2.2mm;
+      .sig-from {
+        font-size: 9pt;
+        color: var(--charcoal);
+        margin-bottom: 0.8mm;
       }
 
       .sig-name {
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 11pt;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10.2pt;
         font-weight: 700;
-        color: var(--navy);
+        text-transform: uppercase;
+        color: var(--orange);
       }
 
-      .sig-title {
-        font-size: 8.8pt;
+      .sig-role {
+        font-size: 8.3pt;
         color: var(--muted);
+      }
+
+      .sig-space {
+        height: 15mm;
+      }
+
+      .sig-rule {
+        width: 44mm;
+        height: 1.2px;
+        background: var(--charcoal);
+        margin-bottom: 1.8mm;
+      }
+
+      .sig-caption {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--charcoal);
       }
 
       .is-blank .sample-content {
         visibility: hidden;
       }
 
-      /* Footer Content Layer */
+      /* Bottom 3-Column Circular Icon Footer */
       .lh-footer {
         position: relative;
         z-index: 2;
-        padding: 7mm 24mm 6.5mm 22mm;
-        color: #ffffff;
+        padding: 4mm 56mm 13mm 12mm;
+      }
+
+      .footer-cols {
+        display: grid;
+        grid-template-columns: 1.82fr 0.72fr 1.32fr;
+        gap: 3mm;
+        text-align: center;
+      }
+
+      .footer-item {
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 2mm;
       }
 
-      .footer-top {
+      .icon-circle {
+        width: 7.2mm;
+        height: 7.2mm;
+        border-radius: 999px;
+        background: var(--orange);
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 6mm;
-        font-size: 7.5pt;
-        color: #e2e8f0;
+        justify-content: center;
+        color: #ffffff;
       }
 
-      .footer-top strong {
-        color: #fbbf24;
+      .icon-circle svg {
+        width: 3.8mm;
+        height: 3.8mm;
       }
 
-      .footer-iso {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.8pt;
-        font-weight: 600;
-        color: #020617;
-        background: var(--amber);
-        padding: 1mm 2.8mm;
+      .footer-text {
+        font-size: 6.1pt;
+        line-height: 1.48;
+        color: var(--muted);
+        font-weight: 500;
         white-space: nowrap;
-      }
-
-      .footer-bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.7pt;
-        color: #94a3b8;
-        letter-spacing: 0.04em;
       }
 
       @media print {
@@ -365,8 +408,8 @@
   <body>
     <div class="toolbar no-print">
       <div class="toolbar-info">
-        <strong>Vaayu Consultants — Geometric Solid-Color A4 Letterhead</strong>
-        <span class="toolbar-badge">210mm × 297mm • Click text to edit</span>
+        <strong>Vaayu Consultants — Official A4 Letterhead</strong>
+        <span class="toolbar-badge">210mm × 297mm • Click letter text to edit</span>
       </div>
       <div class="toolbar-actions">
         <button type="button" class="btn" id="toggle-blank-btn">Blank Stationery Mode</button>
@@ -378,84 +421,72 @@
 
     <div class="sheet-wrap">
       <article class="a4-sheet" id="letterhead-sheet">
-        <!-- Bold Solid-Color Geometric Vector Shapes (Flat Corporate Stationery) -->
+        <!-- Interlocking Solid Orange & Charcoal Rings at Top-Left & Bottom-Right -->
         <svg
-          class="geo-art"
+          class="rings-art"
           viewBox="0 0 794 1123"
           preserveAspectRatio="none"
           aria-hidden="true"
           fill="none"
         >
-          <!-- TOP LEFT SOLID ACCENT STRIPS & RIBBON -->
-          <polygon points="0,0 112,0 82,22 0,22" fill="#F59E0B" />
-          <polygon points="112,0 185,0 155,22 82,22" fill="#0284C7" />
-          <polygon points="185,0 240,0 210,22 155,22" fill="#0D9488" />
-          <polygon points="0,22 30,22 0,74" fill="#EA580C" />
+          <defs>
+            <clipPath id="page-clip">
+              <rect x="0" y="0" width="794" height="1123" />
+            </clipPath>
+            <clipPath id="tl-c3-over">
+              <rect x="26" y="46" width="42" height="42" />
+            </clipPath>
+            <clipPath id="br-b3-over">
+              <rect x="726" y="1035" width="42" height="42" />
+            </clipPath>
+          </defs>
 
-          <!-- TOP RIGHT BOLD SOLID DIAGONAL BLOCKS -->
-          <!-- Cobalt Back Triangle -->
-          <polygon points="318,0 794,0 794,168 390,168" fill="#0284C7" />
-          <!-- Amber Intersecting Wedge -->
-          <polygon points="350,0 404,0 462,168 408,168" fill="#F59E0B" />
-          <!-- Terracotta Sharp Triangle -->
-          <polygon points="404,0 456,0 422,86" fill="#EA580C" />
-          <!-- Deep Navy Main Header Polygon holding HQ Info -->
-          <polygon points="382,0 794,0 794,152 438,152" fill="#0F172A" />
-          <!-- Crisp Teal Geometric Corner Accent -->
-          <polygon points="750,152 794,152 794,188" fill="#0D9488" />
-
-          <!-- LEFT STRUCTURAL MARGIN SOLID GEOMETRY -->
-          <rect x="0" y="210" width="12" height="280" fill="#0F172A" />
-          <polygon points="0,490 12,490 12,565 0,580" fill="#0284C7" />
-          <polygon points="0,580 12,565 12,645 0,660" fill="#F59E0B" />
-          <polygon points="0,660 12,645 12,720 0,735" fill="#EA580C" />
-          <rect x="0" y="735" width="12" height="270" fill="#0D9488" />
-
-          <!-- SUBTLE FLAT WATERMARK (Solid Low-Opacity Official Triangle-Arch Emblem) -->
-          <g transform="translate(277, 455)" opacity="0.045">
-            <rect width="240" height="240" rx="44" fill="#0F172A" />
-            <g
-              transform="translate(40, 40) scale(5)"
-              stroke="#FFFFFF"
-              stroke-width="2.1"
-              stroke-linecap="butt"
-              stroke-linejoin="miter"
-              fill="none"
-            >
-              <polygon points="16,4.5 29,26.5 3,26.5" />
-              <line x1="16" y1="5.5" x2="16" y2="26.5" />
-              <path d="M 6.5 26.5 A 9.5 9.5 0 0 1 25.5 26.5" />
+          <g clip-path="url(#page-clip)">
+            <!-- TOP-LEFT 3-RING INTERLOCKED CHAIN (True over-under weave) -->
+            <!-- 1. Bottom-Left Orange Ring base -->
+            <circle cx="8" cy="104" r="46" stroke="#F58220" stroke-width="23" />
+            <!-- 2. Middle Charcoal Ring (over lower part of C3) -->
+            <circle cx="44" cy="46" r="64" stroke="#FFFFFF" stroke-width="28" />
+            <circle cx="44" cy="46" r="64" stroke="#27272A" stroke-width="23" />
+            <!-- Weave C3 upper-right arc OVER Charcoal C2 -->
+            <g clip-path="url(#tl-c3-over)">
+              <circle cx="8" cy="104" r="46" stroke="#FFFFFF" stroke-width="28" />
+              <circle cx="8" cy="104" r="46" stroke="#F58220" stroke-width="23" />
             </g>
+            <!-- 3. Top-Right Orange Ring (cleanly on top of Charcoal C2) -->
+            <circle cx="138" cy="22" r="54" stroke="#FFFFFF" stroke-width="28" />
+            <circle cx="138" cy="22" r="54" stroke="#F58220" stroke-width="23" />
+
+            <!-- BOTTOM-RIGHT 3-RING INTERLOCKED CHAIN (180-deg Mirror) -->
+            <!-- 1. Top-Right Orange Ring base -->
+            <circle cx="786" cy="1019" r="46" stroke="#F58220" stroke-width="23" />
+            <!-- 2. Middle Charcoal Ring (over lower part of B3) -->
+            <circle cx="750" cy="1077" r="64" stroke="#FFFFFF" stroke-width="28" />
+            <circle cx="750" cy="1077" r="64" stroke="#27272A" stroke-width="23" />
+            <!-- Weave B3 lower-left arc OVER Charcoal B2 -->
+            <g clip-path="url(#br-b3-over)">
+              <circle cx="786" cy="1019" r="46" stroke="#FFFFFF" stroke-width="28" />
+              <circle cx="786" cy="1019" r="46" stroke="#F58220" stroke-width="23" />
+            </g>
+            <!-- 3. Bottom-Left Orange Ring (cleanly on top of Charcoal B2) -->
+            <circle cx="656" cy="1101" r="54" stroke="#FFFFFF" stroke-width="28" />
+            <circle cx="656" cy="1101" r="54" stroke="#F58220" stroke-width="23" />
           </g>
-
-          <!-- BOTTOM ANCHOR SOLID GEOMETRIC POLYGONS -->
-          <!-- Top Accent Slant above Footer -->
-          <polygon points="0,1012 165,1012 195,1034 0,1034" fill="#F59E0B" />
-          <polygon points="165,1012 275,1012 305,1034 195,1034" fill="#EA580C" />
-          <polygon points="275,1012 395,1012 425,1034 305,1034" fill="#0284C7" />
-          <polygon points="395,1012 490,1012 520,1034 425,1034" fill="#0D9488" />
-
-          <!-- Solid Navy Footer Slab -->
-          <polygon points="0,1034 794,1034 794,1123 0,1123" fill="#0F172A" />
-          <!-- Intersecting Bottom-Right Cobalt & Amber Corner Shards -->
-          <polygon points="620,1034 794,1034 794,1123 700,1123" fill="#0284C7" opacity="0.22" />
-          <polygon points="736,1034 794,1034 794,1123 770,1123" fill="#F59E0B" />
         </svg>
 
-        <!-- Header -->
+        <!-- Top Right Official Vaayu Consultants Logo + Thin Horizontal Rule -->
         <header class="lh-header">
           <div class="brand-lockup">
+            <!-- Official Uploaded Triangle-Arch Logo Mark -->
             <svg
               class="brand-icon"
-              viewBox="0 0 64 64"
+              viewBox="0 0 32 32"
               fill="none"
-              aria-label="Vaayu Consultants emblem"
+              aria-label="Vaayu Consultants logo mark"
             >
-              <rect width="64" height="64" rx="14" fill="#F59E0B" />
               <g
-                transform="translate(10, 10) scale(1.375)"
-                stroke="#0F172A"
-                stroke-width="2.1"
+                stroke="#27272A"
+                stroke-width="2.2"
                 stroke-linecap="butt"
                 stroke-linejoin="miter"
               >
@@ -464,88 +495,128 @@
                 <path d="M 6.5 26.5 A 9.5 9.5 0 0 1 25.5 26.5" />
               </g>
             </svg>
-            <div>
-              <div class="brand-name">VAAYU <span>CONSULTANTS</span></div>
-              <div class="brand-sub">Civil Engineering Consultancy</div>
+            <div class="brand-text">
+              <div class="brand-name">M/S. VAAYU <span>RAIL AND CIVIL</span></div>
+              <div class="brand-sub">Engineering Consultants</div>
             </div>
           </div>
-
-          <div class="hq-details">
-            <div class="hq-label">Corporate HQ • India</div>
-            <div><strong>Vaayu Tower, Plot 42, Financial District</strong></div>
-            <div>Nanakramguda, Hyderabad – 500032, Telangana</div>
-            <div><strong>T:</strong> +91 40 4912 8800 &nbsp;|&nbsp; <strong>E:</strong> consult@vaayuconsultants.com</div>
-            <div><strong>W:</strong> vaayuconsultants.vercel.app</div>
-          </div>
+          <div class="header-rule" aria-hidden="true"></div>
         </header>
 
-        <!-- Editable Letter Body -->
+        <!-- Two-Column Editorial Letter Body -->
         <main class="lh-body sample-content" contenteditable="true" spellcheck="true">
-          <div class="meta-row">
-            <div><strong>Ref:</strong> VC/HYD/BD/2026-27/104</div>
-            <div><strong>Date:</strong> 11 December 2026</div>
-          </div>
-
-          <div class="addressee">
-            <strong>To,</strong><br />
-            The Chief Engineer (Projects &amp; Design)<br />
-            National Highways &amp; Infrastructure Directorate<br />
-            New Delhi – 110001, India
-          </div>
-
-          <div class="subject-line">
-            Subject: Submission of Technical Proposal — Detailed Project Report (DPR) &amp;
-            BIM-Enabled Structural Design Consultancy Services
-          </div>
-
-          <div class="letter-prose">
-            <p>Dear Sir / Madam,</p>
-
-            <p>
-              With reference to the Request for Proposal (RFP) cited above,
-              <strong>Vaayu Consultants Pvt. Ltd.</strong> is pleased to submit our technical and
-              engineering credentials for providing end-to-end civil design consultancy services.
-            </p>
-
-            <p>
-              Backed by 24+ years of multidisciplinary heritage and over 2,400 specialists across
-              India, our engineering studios deliver bankable Feasibility Studies, Detailed Project
-              Reports (DPR), seismic-resilient Bridge &amp; Tunnel designs, High-Speed Rail &amp;
-              Metro viaducts, and ISO 19650-compliant BIM Digital Twins strictly adhering to IRC,
-              MoRTH, RDSO, and IS standards.
-            </p>
-
-            <p>
-              We assure you of our highest engineering rigor, constructability-driven value
-              optimization, and timely milestone execution through our dedicated project team. We
-              look forward to the opportunity to collaborate with your Directorate.
-            </p>
-          </div>
-
-          <div class="signature-block">
-            <div class="sig-closing">Yours faithfully,</div>
-            <div class="sig-space"></div>
-            <div class="sig-bar" aria-hidden="true"></div>
-            <div class="sig-name">Dr. Raghavendra Rao</div>
-            <div class="sig-title">
-              Managing Director &amp; Principal Bridge Architect<br />
-              Vaayu Consultants Pvt. Ltd. • Hyderabad
+          <!-- Left Narrow Sidebar -->
+          <aside class="side-col">
+            <div>
+              <div class="side-label">To,</div>
+              <div class="side-name">Rajeshwar Verma</div>
+              <div class="side-role">Chief Engineer (Highways)</div>
+              <div class="side-meta">
+                <div><strong>P:</strong> +91 11 2371 4500</div>
+                <div><strong>W:</strong> highways.gov.in</div>
+                <div><strong>A:</strong> Transport Bhawan, Sansad Marg, New Delhi 110001</div>
+              </div>
             </div>
-          </div>
+
+            <div>
+              <div class="side-date-label">Date:</div>
+              <div class="side-date-val">11 December 2026</div>
+            </div>
+
+            <div>
+              <div class="side-date-label">Ref No:</div>
+              <div class="side-date-val">VC/HYD/2026/104</div>
+            </div>
+          </aside>
+
+          <!-- Right Main Letter Content -->
+          <section class="main-col">
+            <div class="salutation">Dear Sir,</div>
+
+            <div class="subject-line">
+              Submission of Detailed Project Report (DPR) &amp; Structural Design Proposal —
+              6-Lane Access-Controlled Corridor &amp; Major River Crossing
+            </div>
+
+            <div class="prose">
+              <p>
+                With reference to your Request for Proposal cited above,
+                <strong>M/s. Vaayu Rail and Civil Engineering Consultants</strong> is pleased to
+                submit our technical credentials and design methodology for delivering comprehensive
+                civil and railway engineering consultancy services across the proposed corridor.
+              </p>
+
+              <p>
+                Backed by 24+ years of multidisciplinary engineering excellence and 2,400+
+                specialists across India, our studios specialize in highway and expressway
+                alignments, high-speed rail &amp; metro viaducts, long-span cable-stayed bridges,
+                geotechnical tunneling, and ISO 19650-compliant BIM digital twins adhering strictly
+                to IRC, MoRTH, RDSO, and IS codes.
+              </p>
+
+              <p>
+                Our dedicated Hyderabad, Bengaluru, and Delhi NCR design teams ensure rigorous
+                proof-checking, constructability-driven value engineering, and punctual milestone
+                delivery from initial feasibility through Authority’s Engineer supervision.
+              </p>
+            </div>
+
+            <div class="signature-block">
+              <div class="sig-from">From,</div>
+              <div class="sig-name">Tharaka Devi Vara Prasad Doppasani</div>
+              <div class="sig-role">
+                Proprietor &amp; Principal Consultant<br />
+                M/s. Vaayu Rail and Civil Engineering Consultants
+              </div>
+              <div class="sig-space"></div>
+              <div class="sig-rule" aria-hidden="true"></div>
+              <div class="sig-caption">SIGNATURE</div>
+            </div>
+          </section>
         </main>
 
-        <!-- Solid Geometric Footer -->
+        <!-- Clean 3-Column Orange Circular Icon Footer -->
         <footer class="lh-footer">
-          <div class="footer-top">
-            <div>
-              <strong>Pan-India Offices:</strong> Hyderabad (HQ) &bull; Bengaluru &bull; Delhi NCR
-              &bull; Mumbai &bull; Chennai &bull; Kolkata
+          <div class="footer-cols">
+            <div class="footer-item">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+              </span>
+              <div class="footer-text">
+                www.vaayurailandcivilengineeringconsultants.com<br />
+                Vaayurailcivilenggconsultants@gmail.com
+              </div>
             </div>
-            <div class="footer-iso">ISO 9001 • ISO 14001 • ISO 45001 • ISO 19650</div>
-          </div>
-          <div class="footer-bottom">
-            <span>HIGHWAYS &bull; RAIL &amp; METRO &bull; BRIDGES &amp; TUNNELS &bull; BUILDINGS &bull; WATER &amp; ENERGY</span>
-            <span>CIN: U74999TG2002PTC041289</span>
+
+            <div class="footer-item">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"
+                  />
+                </svg>
+              </span>
+              <div class="footer-text">
+                +91 7672010608
+              </div>
+            </div>
+
+            <div class="footer-item">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
+                  />
+                </svg>
+              </span>
+              <div class="footer-text">
+                PL No 632, Vasanth Nagar, Kukatpally<br />
+                Hyderabad, Telangana – 500085, India
+              </div>
+            </div>
           </div>
         </footer>
       </article>

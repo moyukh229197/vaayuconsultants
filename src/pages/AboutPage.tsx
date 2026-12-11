@@ -4,10 +4,10 @@ import { AnimatedCounter, Reveal, StaggerContainer, StaggerItem } from '../compo
 
 const LEADERSHIP = [
   {
-    name: 'Dr. Raghavendra Rao',
-    role: 'Managing Director & Principal Bridge Architect',
-    tenure: '28+ yrs • Ph.D. Structural Engineering',
-    focus: 'Cable-stayed crossings, seismic isolation & high-speed rail viaducts',
+    name: 'Tharaka Devi Vara Prasad Doppasani',
+    role: 'Founder, Proprietor & Principal Civil/Rail Consultant',
+    tenure: 'Leadership & Governance • Hyderabad Registered Office',
+    focus: 'Railway alignments, highway DPRs, bridge engineering & multidisciplinary consultancy',
   },
   {
     name: 'Ananya Deshmukh',
@@ -36,15 +36,20 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <span className="font-mono text-xs font-semibold tracking-widest text-amber-700 uppercase">
-              About Vaayu Consultants
+              About M/s. Vaayu Rail and Civil Engineering Consultants
             </span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Three Decades of Multidisciplinary Civil Engineering Precision.
+              Three Decades of Multidisciplinary Civil &amp; Rail Engineering Precision.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Founded on a project-first philosophy, Vaayu Consultants unites structural analysts, highway
-              planners, geotechnical specialists, and BIM technologists to deliver resilient
-              infrastructure across 26 Indian states and union territories.
+              Founded on a project-first philosophy and led by{' '}
+              <strong className="text-slate-900">Tharaka Devi Vara Prasad Doppasani</strong>,{' '}
+              <strong className="text-slate-900">
+                M/s. Vaayu Rail and Civil Engineering Consultants
+              </strong>{' '}
+              unites structural analysts, highway planners, railway engineers, geotechnical
+              specialists, and BIM technologists to deliver resilient infrastructure across 26
+              Indian states and union territories.
             </p>
           </Reveal>
 

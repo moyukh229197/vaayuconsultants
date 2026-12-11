@@ -12,9 +12,11 @@ export function Footer() {
               <VaayuLogo light />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              Multidisciplinary civil engineering &amp; infrastructure design consultancy delivering
-              sustainable, high-precision assets across Highways, Railways &amp; Metro, Signature
-              Bridges, Buildings, Water, and Clean Energy.
+              <strong className="text-slate-200">
+                M/s. Vaayu Rail and Civil Engineering Consultants
+              </strong>{' '}
+              delivers sustainable, high-precision engineering assets across Highways, Railways
+              &amp; Metro, Signature Bridges, Buildings, Water, and Clean Energy.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {['ISO 9001:2015', 'ISO 14001', 'ISO 45001', 'ISO 19650 BIM'].map((badge) => (
@@ -80,28 +82,33 @@ export function Footer() {
 
             <div className="col-span-2 sm:col-span-1">
               <h2 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                Corporate HQ
+                Registered Office
               </h2>
               <ul className="mt-4 space-y-3 text-sm text-slate-400">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-                  <span>Vaayu Tower, Financial District, Hyderabad 500032, India</span>
+                  <span>
+                    PL No 632, Vasanth Nagar, Kukatpally, Hyderabad, Telangana – 500085, India
+                  </span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-                  <a href="tel:+914049128800" className="hover:text-white">
-                    +91 40 4912 8800
+                  <a href="tel:+917672010608" className="hover:text-white">
+                    +91 7672010608
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-                  <a href="mailto:consult@vaayuconsultants.com" className="hover:text-white">
-                    consult@vaayuconsultants.com
+                <li className="flex items-start gap-2.5">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+                  <a
+                    href="mailto:Vaayurailcivilenggconsultants@gmail.com"
+                    className="break-all hover:text-white"
+                  >
+                    Vaayurailcivilenggconsultants@gmail.com
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Globe2 className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-                  <span>Pan-India • 6 Regional Hubs</span>
+                  <span className="break-all">www.vaayurailandcivilengineeringconsultants.com</span>
                 </li>
               </ul>
               <Link
@@ -116,9 +123,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Vaayu Consultants Pvt. Ltd. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} M/s. Vaayu Rail and Civil Engineering Consultants. All
+            rights reserved.
+          </p>
           <p className="font-mono text-slate-500">
-            VAAYU CONSULTANTS • PRECISION INFRASTRUCTURE ENGINEERING
+            M/S. VAAYU RAIL &amp; CIVIL ENGINEERING CONSULTANTS
           </p>
         </div>
       </div>

@@ -34,19 +34,19 @@ export function VaayuLogo({ light = false }: { light?: boolean }) {
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-sm font-bold tracking-tight sm:text-lg ${
+          className={`font-display text-sm font-bold tracking-tight sm:text-base ${
             light ? 'text-white' : 'text-slate-900'
           }`}
         >
-          VAAYU{' '}
-          <span className={light ? 'text-amber-400' : 'text-amber-700'}>CONSULTANTS</span>
+          M/S. VAAYU{' '}
+          <span className={light ? 'text-amber-400' : 'text-amber-700'}>RAIL &amp; CIVIL</span>
         </span>
         <span
-          className={`font-mono text-[8.5px] tracking-[0.06em] uppercase sm:text-[10px] sm:tracking-[0.16em] ${
+          className={`font-mono text-[8.5px] tracking-[0.06em] uppercase sm:text-[9.5px] sm:tracking-[0.14em] ${
             light ? 'text-slate-300' : 'text-slate-600'
           }`}
         >
-          Civil Engineering Consultancy
+          Engineering Consultants
         </span>
       </span>
     </span>
@@ -100,7 +100,11 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/" aria-label="Vaayu Consultants Home" className="shrink-0 rounded-lg">
+          <Link
+            to="/"
+            aria-label="M/s. Vaayu Rail and Civil Engineering Consultants Home"
+            className="shrink-0 rounded-lg"
+          >
             <VaayuLogo light={useLightText} />
           </Link>
 

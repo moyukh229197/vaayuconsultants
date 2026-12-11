@@ -569,7 +569,7 @@ export function HomePage() {
             <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <span className="font-mono text-xs font-semibold tracking-widest text-amber-400 uppercase">
-                  Partner With Vaayu Consultants
+                  Partner With M/s. Vaayu Rail &amp; Civil Engineering Consultants
                 </span>
                 <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
                   Ready to Engineer Your Next Infrastructure Milestone?

@@ -99,7 +99,7 @@ export function HeroSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
                 </span>
-                <span>VAAYU CONSULTANTS • MULTIDISCIPLINARY CIVIL ENGINEERING</span>
+                <span>M/S. VAAYU RAIL &amp; CIVIL ENGINEERING CONSULTANTS</span>
               </ShimmerBadge>
             </BlurFade>
 
@@ -122,7 +122,8 @@ export function HeroSection() {
             <BlurFade delay={0.18} yOffset={16}>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 From bankable DPRs and 320 km/h rail viaducts to long-span cable-stayed bridges
-                and net-zero towers, Vaayu Consultants delivers ISO 19650 BIM precision across 26 Indian states.
+                and net-zero towers, M/s. Vaayu Rail and Civil Engineering Consultants delivers ISO
+                19650 BIM precision across 26 Indian states.
               </p>
             </BlurFade>
 

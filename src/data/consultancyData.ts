@@ -472,12 +472,12 @@ export const OFFICES: OfficeLocation[] = [
   {
     id: 'hyd',
     city: 'Hyderabad',
-    country: 'Telangana (Headquarters)',
-    role: 'Corporate Headquarters & Structural Design Hub',
-    address: 'Vaayu Tower, Plot 42, Financial District, Nanakramguda, Hyderabad 500032',
-    phone: '+91 40 4912 8800',
-    email: 'consult@vaayuconsultants.com',
-    coordinates: '17.4165° N, 78.3422° E',
+    country: 'Telangana (Registered Office)',
+    role: 'Registered Office & Principal Engineering Hub',
+    address: 'PL No 632, Vasanth Nagar, Kukatpally, Hyderabad, Telangana – 500085, India',
+    phone: '+91 7672010608',
+    email: 'Vaayurailcivilenggconsultants@gmail.com',
+    coordinates: '17.4948° N, 78.3996° E',
   },
   {
     id: 'blr',
