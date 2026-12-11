@@ -34,19 +34,19 @@ export function VaayuLogo({ light = false }: { light?: boolean }) {
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-sm font-bold tracking-tight sm:text-base ${
+          className={`font-display text-sm font-bold tracking-tight sm:text-lg ${
             light ? 'text-white' : 'text-slate-900'
           }`}
         >
-          M/S. VAAYU{' '}
-          <span className={light ? 'text-amber-400' : 'text-amber-700'}>RAIL &amp; CIVIL</span>
+          VAAYU{' '}
+          <span className={light ? 'text-amber-400' : 'text-amber-700'}>CONSULTANTS</span>
         </span>
         <span
-          className={`font-mono text-[8.5px] tracking-[0.06em] uppercase sm:text-[9.5px] sm:tracking-[0.14em] ${
+          className={`font-mono text-[9px] tracking-[0.16em] uppercase sm:text-[10px] sm:tracking-[0.22em] ${
             light ? 'text-slate-300' : 'text-slate-600'
           }`}
         >
-          Engineering Consultants
+          Rail &amp; Civil
         </span>
       </span>
     </span>
