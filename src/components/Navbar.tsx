@@ -22,16 +22,14 @@ export function VaayuLogo({ light = false }: { light?: boolean }) {
           className="h-5 w-5 text-slate-950 sm:h-6 sm:w-6"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth="2.1"
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
         >
-          {/* Aerodynamic bridge arch & cable-stay vector */}
-          <path d="M4 23C9 12 23 12 28 23" />
-          <path d="M16 6v17" />
-          <path d="M16 7L7 20" />
-          <path d="M16 7l9 13" />
-          <path d="M3 24.5h26" />
+          {/* Official Vaayu Consultants triangular truss & arch logo */}
+          <polygon points="16,4.5 29,26.5 3,26.5" />
+          <line x1="16" y1="5.5" x2="16" y2="26.5" />
+          <path d="M 6.5 26.5 A 9.5 9.5 0 0 1 25.5 26.5" />
         </svg>
       </span>
       <span className="flex flex-col leading-none">
