@@ -1,7 +1,10 @@
+import { PageIntro } from '../components/PageIntro';
+import { FounderLinkedIn } from '../components/CompanyOverview';
 import { useRef, useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { OFFICES, SECTORS } from '../data/consultancyData';
-import { Reveal } from '../components/MotionPrimitives';
+import { useSearchParams } from 'react-router-dom';
+import { EmailDraft } from '../components/EmailDraft';
+import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
+import { COMPANY, SECTORS, SERVICES } from '../data/consultancyData';
 
 interface FormValues {
   fullName: string;
@@ -20,17 +23,21 @@ const INITIAL_VALUES: FormValues = {
   organization: '',
   email: '',
   phone: '',
-  sector: 'Highways & Expressways',
-  scope: 'Detailed Design Consultancy (DDC)',
+  sector: 'General enquiry',
+  scope: 'Help me define the scope',
   brief: '',
 };
 
 export function ContactPage() {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [params] = useSearchParams();
+  const [values, setValues] = useState<FormValues>(() => ({
+    ...INITIAL_VALUES,
+    sector: SECTORS.find((sector) => sector.id === params.get('sector'))?.name ?? INITIAL_VALUES.sector,
+    scope: SERVICES.find((service) => service.id === params.get('service'))?.title ?? INITIAL_VALUES.scope,
+  }));
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [selectedOffice, setSelectedOffice] = useState(OFFICES[0].id);
+  const [reviewing, setReviewing] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -40,10 +47,10 @@ export function ContactPage() {
       return 'Please enter your full name.';
     }
     if (name === 'organization' && trimmed.length < 2) {
-      return 'Please provide your organization or agency name.';
+      return 'Please provide your organisation or agency name.';
     }
     if (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      return 'Please enter a valid corporate email address.';
+      return 'Please enter a valid email address.';
     }
     if (name === 'brief' && trimmed.length < 15) {
       return 'Please provide a brief project overview (at least 15 characters).';
@@ -64,6 +71,14 @@ export function ContactPage() {
     const msg = validateField(name, values[name]);
     setErrors((prev) => ({ ...prev, [name]: msg || undefined }));
   };
+
+  const chosenSector = values.sector !== INITIAL_VALUES.sector;
+  const chosenService = values.scope !== INITIAL_VALUES.scope;
+  const subject = [
+    'Project enquiry',
+    chosenSector ? values.sector : chosenService ? values.scope : '',
+    values.organization.trim(),
+  ].filter(Boolean).join(' – ');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -88,68 +103,40 @@ export function ContactPage() {
       return;
     }
 
-    setSubmitted(true);
+    setReviewing(true);
   };
 
-  const activeOffice = OFFICES.find((o) => o.id === selectedOffice) ?? OFFICES[0];
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-white pt-32 pb-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl">
-            <span className="font-mono text-xs font-semibold tracking-widest text-amber-700 uppercase">
-              Consultancy &amp; Tender Desk
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Initiate a Project Consultation
-            </h1>
-            <p className="mt-4 text-base text-slate-600 sm:text-lg">
-              Share your corridor, structural, or EPC consultancy requirements. Our sector directors
-              respond to RFP and feasibility inquiries within 24 business hours.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
+      <PageIntro label="Contact Vaayu" title="Discuss your project" image="/images/sector-railway.webp">
+        Tell us about your site, project scope and timeline, or contact our Hyderabad office directly.
+      </PageIntro>
       <section className="bg-slate-50 py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="site-wrap">
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Inquiry Form */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-                {submitted ? (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"
-                  >
-                    <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
-                    <h2 className="mt-4 font-display text-2xl font-bold text-slate-900">
-                      RFP Inquiry Logged
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      Thank you, <strong>{values.fullName}</strong> ({values.organization}). Your{' '}
-                      <strong>{values.sector}</strong> inquiry has been routed to our{' '}
-                      {activeOffice.city} consultancy desk. Reference ID:{' '}
-                      <span className="font-mono font-semibold text-slate-900">
-                        VY-RFP-2026-841
-                      </span>
-                      .
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setValues(INITIAL_VALUES);
-                        setErrors({});
-                        setTouched({});
-                        setSubmitted(false);
-                      }}
-                      className="mt-6 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-500 hover:text-slate-950"
-                    >
-                      Submit Another Inquiry
-                    </button>
-                  </div>
+                {reviewing ? (
+                  <EmailDraft
+                    recipient={COMPANY.email}
+                    subject={subject}
+                    body={[
+                      'Dear Vaayu Consultants,',
+                      '',
+                      ...(chosenSector ? [`Sector: ${values.sector}`] : []),
+                      chosenService ? `Service: ${values.scope}` : 'Please help me define the scope of work.',
+                      '',
+                      values.brief.trim(),
+                      '',
+                      values.fullName.trim(),
+                      values.organization.trim(),
+                      values.email.trim(),
+                      values.phone.trim(),
+                    ].join('\n').trim()}
+                    onEdit={() => setReviewing(false)}
+                  />
                 ) : (
                   <form
                     ref={formRef}
@@ -159,16 +146,16 @@ export function ContactPage() {
                     className="space-y-6"
                   >
                     <h2 id="rfp-form-heading" className="font-display text-2xl font-bold text-slate-900">
-                      Project Brief &amp; Scope
+                      Project enquiry
                     </h2>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-5 sm:grid-cols-2 [&>div]:min-w-0">
                       <div>
                         <label
                           htmlFor="fullName"
                           className="block text-sm font-medium text-slate-800"
                         >
-                          Full Name <span aria-hidden="true" className="text-amber-600">*</span>
+                          Full name <span aria-hidden="true" className="text-amber-600">*</span>
                         </label>
                         <input
                           id="fullName"
@@ -182,7 +169,7 @@ export function ContactPage() {
                           onBlur={() => handleBlur('fullName')}
                           aria-invalid={Boolean(errors.fullName)}
                           aria-describedby={errors.fullName ? 'fullName-err' : undefined}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         />
                         {touched.fullName && errors.fullName && (
                           <p id="fullName-err" className="mt-1.5 text-xs font-medium text-rose-600">
@@ -196,7 +183,7 @@ export function ContactPage() {
                           htmlFor="organization"
                           className="block text-sm font-medium text-slate-800"
                         >
-                          Organization / Authority{' '}
+                          Organisation{' '}
                           <span aria-hidden="true" className="text-amber-600">*</span>
                         </label>
                         <input
@@ -211,7 +198,7 @@ export function ContactPage() {
                           onBlur={() => handleBlur('organization')}
                           aria-invalid={Boolean(errors.organization)}
                           aria-describedby={errors.organization ? 'org-err' : undefined}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         />
                         {touched.organization && errors.organization && (
                           <p id="org-err" className="mt-1.5 text-xs font-medium text-rose-600">
@@ -221,10 +208,10 @@ export function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-5 sm:grid-cols-2 [&>div]:min-w-0">
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-slate-800">
-                          Work Email <span aria-hidden="true" className="text-amber-600">*</span>
+                          Email address <span aria-hidden="true" className="text-amber-600">*</span>
                         </label>
                         <input
                           id="email"
@@ -241,7 +228,7 @@ export function ContactPage() {
                           onBlur={() => handleBlur('email')}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'email-err' : undefined}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         />
                         {touched.email && errors.email && (
                           <p id="email-err" className="mt-1.5 text-xs font-medium text-rose-600">
@@ -252,7 +239,7 @@ export function ContactPage() {
 
                       <div>
                         <label htmlFor="phone" className="block text-sm font-medium text-slate-800">
-                          Phone Number (Optional)
+                          Phone number (optional)
                         </label>
                         <input
                           id="phone"
@@ -263,66 +250,58 @@ export function ContactPage() {
                           enterKeyHint="next"
                           value={values.phone}
                           onChange={(e) => handleChange('phone', e.target.value)}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         />
                       </div>
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-5 sm:grid-cols-2 [&>div]:min-w-0">
                       <div>
                         <label htmlFor="sector" className="block text-sm font-medium text-slate-800">
-                          Infrastructure Sector
+                          Sector
                         </label>
                         <select
                           id="sector"
                           name="sector"
                           value={values.sector}
                           onChange={(e) => handleChange('sector', e.target.value)}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         >
+                          <option>{INITIAL_VALUES.sector}</option>
                           {SECTORS.map((s) => (
-                            <option key={s.id} value={s.shortName}>
-                              {s.shortName}
+                            <option key={s.id} value={s.name}>
+                              {s.name}
                             </option>
                           ))}
-                          <option value="Multimodal / Industrial">Multimodal / Industrial</option>
                         </select>
                       </div>
 
                       <div>
                         <label htmlFor="scope" className="block text-sm font-medium text-slate-800">
-                          Consultancy Mandate
+                          Service needed
                         </label>
                         <select
                           id="scope"
                           name="scope"
                           value={values.scope}
                           onChange={(e) => handleChange('scope', e.target.value)}
-                          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                          className="form-field"
                         >
-                          <option value="Feasibility & DPR">Feasibility &amp; DPR</option>
-                          <option value="Detailed Design Consultancy (DDC)">
-                            Detailed Design Consultancy (DDC)
-                          </option>
-                          <option value="BIM & Digital Engineering">BIM &amp; Digital Engineering</option>
-                          <option value="Authority's / Independent Engineer">
-                            Authority’s / Independent Engineer
-                          </option>
-                          <option value="Proof Checking & Value Engineering">
-                            Proof Checking &amp; Value Engineering
-                          </option>
+                          <option>{INITIAL_VALUES.scope}</option>
+                          {SERVICES.map((service) => (
+                            <option key={service.id}>{service.title}</option>
+                          ))}
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label htmlFor="brief" className="block text-sm font-medium text-slate-800">
-                        Project Overview &amp; Location{' '}
+                        Project overview and location{' '}
                         <span aria-hidden="true" className="text-amber-600">*</span>
                       </label>
                       <span id="brief-hint" className="mt-0.5 block text-xs text-slate-500">
-                        Include approximate corridor length, span, or built-up area and target
-                        timeline.
+                        Describe your site, the help you need and your timeline in at least 15 characters.
                       </span>
                       <textarea
                         id="brief"
@@ -334,7 +313,7 @@ export function ContactPage() {
                         onBlur={() => handleBlur('brief')}
                         aria-invalid={Boolean(errors.brief)}
                         aria-describedby={errors.brief ? 'brief-err brief-hint' : 'brief-hint'}
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 p-3.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none"
+                        className="form-field"
                       />
                       {touched.brief && errors.brief && (
                         <p id="brief-err" className="mt-1.5 text-xs font-medium text-rose-600">
@@ -343,76 +322,42 @@ export function ContactPage() {
                       )}
                     </div>
 
-                    <button
-                      type="submit"
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-amber-500/20 transition-colors hover:bg-amber-400"
-                    >
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Submit Consultation Request</span>
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      Prepare an email to our Hyderabad office. You’ll review it here and send it from your email app.
+                    </p>
+                    <button type="submit" className="button-primary">
+                      Review enquiry <ArrowRight size={18} aria-hidden="true" />
                     </button>
                   </form>
                 )}
               </div>
             </div>
 
-            {/* Regional Offices */}
-            <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl bg-obsidian p-7 text-white shadow-xl">
-                <span className="font-mono text-xs font-semibold tracking-widest text-amber-400 uppercase">
-                  Selected Regional Hub
-                </span>
-                <h2 className="mt-2 font-display text-2xl font-bold">
-                  {activeOffice.city}, {activeOffice.country}
-                </h2>
-                <p className="mt-1 text-sm text-sky-300">{activeOffice.role}</p>
-
-                <div className="mt-6 space-y-3.5 text-sm text-slate-300">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                    <span>{activeOffice.address}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                    <a href={`tel:${activeOffice.phone}`} className="hover:text-white">
-                      {activeOffice.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                    <a href={`mailto:${activeOffice.email}`} className="hover:text-white">
-                      {activeOffice.email}
-                    </a>
-                  </div>
-                </div>
-                <div className="mt-5 border-t border-white/10 pt-4 font-mono text-xs text-slate-400">
-                  GPS: {activeOffice.coordinates}
+            <aside className="min-w-0 lg:col-span-5">
+              <div className="rounded-3xl bg-ink p-6 text-white sm:p-8">
+                <p className="eyebrow">Registered office</p>
+                <h2 className="mt-4 text-2xl font-bold">Hyderabad, Telangana</h2>
+                <address className="mt-6 space-y-5 text-sm leading-relaxed text-slate-200 not-italic">
+                  <p className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {COMPANY.address}
+                  </p>
+                  <a href={`tel:${COMPANY.phone.replaceAll(' ', '')}`} className="flex gap-3 hover:underline">
+                    <Phone className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {COMPANY.phone}
+                  </a>
+                  <a href={`mailto:${COMPANY.email}`} className="flex gap-3 [overflow-wrap:anywhere] hover:underline">
+                    <Mail className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {COMPANY.email}
+                  </a>
+                </address>
+                <div className="mt-8 border-t border-white/20 pt-6">
+                  <p className="font-display text-xl font-semibold">{COMPANY.founder}</p>
+                  <p className="mt-1 text-sm text-slate-300">Proprietor &amp; Principal Consultant</p>
+                  <FounderLinkedIn />
                 </div>
               </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-500 uppercase">
-                  Switch Office Directory
-                </h3>
-                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  {OFFICES.map((office) => (
-                    <button
-                      key={office.id}
-                      type="button"
-                      aria-pressed={office.id === activeOffice.id}
-                      onClick={() => setSelectedOffice(office.id)}
-                      className={`rounded-xl border p-3 text-left transition-colors ${
-                        office.id === activeOffice.id
-                          ? 'border-amber-500 bg-amber-50 text-slate-900'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white'
-                      }`}
-                    >
-                      <div className="font-display text-sm font-bold">{office.city}</div>
-                      <div className="text-[11px] text-slate-500">{office.country}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
