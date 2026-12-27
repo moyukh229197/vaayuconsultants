@@ -1,7 +1,19 @@
-# Serve real assets directly and route application URLs through React Router.
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^\.well-known/ - [L]
+
+  # A single HTTPS address for each public page, including bookmarked HTML links.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+  RewriteRule ^index\.html$ https://vaayuconsultants.com/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html[?\s] [NC]
+  RewriteRule ^(about|services|sectors|projects|careers|contact)\.html$ https://vaayuconsultants.com/$1 [R=301,L]
+  RewriteRule ^(about|services|sectors|projects|careers|contact)/+$ https://vaayuconsultants.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.vaayuconsultants\.com$ [NC]
+  RewriteRule ^ https://vaayuconsultants.com%{REQUEST_URI} [R=301,L,NE]
+
+  # Serve static page HTML. During the initial rollout the old app still handles those routes.
+  RewriteCond %{REQUEST_FILENAME}.html !-f
+  RewriteRule ^(about|services|sectors|projects|careers|contact)$ index.html [L]
+  RewriteRule ^(about|services|sectors|projects|careers|contact)$ $1.html [L]
 </IfModule>

@@ -2,7 +2,7 @@
 
 Push to `main` to build and deploy. Check **Actions → Deploy Vaayu to Hostinger** for the result. To retry the current commit, select **Run workflow** on `main`. To roll back, revert the affected commit on `main`. The workflow skips superseded commits.
 
-The build job runs `npm ci` and `npm run build`. A separate deploy job uses the GitHub `production` environment, restricted to the `main` branch. It uploads the packaged `dist/` directory and checks that both the homepage and `/projects` serve the new HTML.
+The build job runs `npm ci` and `npm run build`. Each page in `src/seo.ts` gets its own HTML and sitemap entry. A separate deploy job uses the GitHub `production` environment, restricted to the `main` branch. It uploads the packaged `dist/` directory and checks all seven pages, the sitemap, robots.txt and favicons against the build.
 
 ## Server configuration
 

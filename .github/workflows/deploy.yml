@@ -76,11 +76,18 @@ jobs:
           ssh -T -p 65002 -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
             -o ConnectTimeout=30 -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 \
             -o UserKnownHostsFile="$dir/hosts" "$LOGIN@$HOST" "publish $digest" < site.zip
-      - name: Verify the published homepage and project route
+      - name: Verify published pages, sitemap, robots.txt and favicons
         if: steps.latest.outputs.publish == 'true'
         run: |
-          unzip -p site.zip index.html > expected.html
-          for route in / /projects; do
-            curl -fsSL --retry 3 --max-time 30 "https://vaayuconsultants.com$route?release=$GITHUB_SHA" -o live.html
-            cmp expected.html live.html
+          for route in / /about /services /sectors /projects /careers /contact /sitemap.xml /robots.txt /favicon.ico /favicon.png; do
+            file=${route#/}
+            if [[ "$route" == / ]]; then
+              file=index.html
+            elif [[ "$file" != *.* ]]; then
+              file="$file.html"
+            fi
+            unzip -p site.zip "$file" > expected
+            echo "Verifying $route"
+            curl -fsSL --retry 3 --max-time 30 "https://vaayuconsultants.com$route?release=$GITHUB_SHA" -o live
+            cmp expected live
           done
