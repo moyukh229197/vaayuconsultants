@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
   { to: '/sectors', label: 'Sectors' },
+  { to: '/projects', label: 'Projects' },
   { to: '/careers', label: 'Careers' },
 ];
 

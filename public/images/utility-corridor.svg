@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+  <title>Illustrative road cross-section with underground utilities</title>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#365468" stroke-width=".9"/></pattern>
+    <pattern id="soil" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 15 15 0" stroke="#5b8199" opacity=".45"/></pattern>
+    <pattern id="windows" width="14" height="19" patternUnits="userSpaceOnUse"><path d="M2 6h7v7H2z" fill="#365468"/></pattern>
+    <g id="lamp" fill="none" stroke="#e1edf3" stroke-width="3" stroke-linejoin="round">
+      <path d="M-5 245 -4 207 -2 106Q-2 90 14 90H55M4 245 2 207 1 110Q1 94 15 94H55"/>
+      <path d="M41 88h36l3 8H44z" fill="#ffb436" stroke="#ffb436"/>
+      <path d="M43 101 12 243H143L79 101Z" fill="#ffc869" fill-opacity=".08" stroke="none"/>
+    </g>
+    <g id="tree" fill="#163949" stroke="#86bdbb" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-7-36C-52-32-42-72-29-78-32-99-13-98-11-110Q0-128 15-109Q31-104 29-83C54-61 32-29 6-36Z"/>
+      <path d="M-2 0 0-88M0-52l18-19M0-64l-13-13" fill="none"/>
+    </g>
+    <g id="car" stroke="#e2edf5" stroke-width="2.5" fill="#183b54" stroke-linejoin="round">
+      <rect x="-36" y="-18" width="13" height="18" rx="3"/><rect x="23" y="-18" width="13" height="18" rx="3"/>
+      <path d="M-37-14v-15l6-8 7-18q24-5 48 0l7 18 6 8v15zM-31-37h62M-31-37l-10-4M31-37l10-4"/>
+      <path d="M-31-28l12 2m38 0 12-2" stroke="#ffb436" stroke-width="5"/><path d="M-10-22h20"/>
+    </g>
+    <g id="duct" fill="#0a2034" stroke="#ffb436" stroke-width="3">
+      <circle cx="0" cy="0" r="10"/><circle cx="24" cy="0" r="10"/><circle cx="48" cy="0" r="10"/>
+      <circle cx="0" cy="24" r="10"/><circle cx="24" cy="24" r="10"/><circle cx="48" cy="24" r="10"/>
+    </g>
+    <g id="pipe" fill="#081d31" stroke="#9ec6d6" stroke-width="3">
+      <circle r="44"/><circle r="36"/><path d="M-34 8q9-6 18 0t18 0 17 0 15 0a35 35 0 0 1-68 0" stroke="#66c6e2" fill="#216888"/>
+    </g>
+  </defs>
+  <rect width="900" height="420" fill="#091f33"/><rect width="900" height="420" fill="url(#grid)"/>
+  <path fill="url(#windows)" opacity=".55" d="M0 245V50h80v195M234 245v-92h86v92M335 245V96h46v149M390 245V135h64v110M482 245v-80h35v80M540 245V127h69v118M618 245v-65h110v65M819 245V32h81v213"/>
+  <g fill="none" stroke="#6b8ea6" opacity=".58" stroke-width="2"><path d="M0 50h80v195m154 0v-92h86v92m15 0V96h46v149m9 0V135h64v110m28 0v-80h35v80m23 0V127h69v118m9 0v-65h110v65m91 0V32h81"/></g>
+  <use href="#tree" x="105" y="243"/><use href="#tree" x="796" y="243"/>
+  <use href="#lamp" x="188"/><use href="#lamp" transform="translate(712 0) scale(-1 1)"/>
+  <use href="#car" x="275" y="254"/><use href="#car" x="511" y="254"/>
+  <path d="M0 245h204v10h226v-10h40v10h226v-10h204v141H0Z" fill="#102c42"/>
+  <path d="M0 245h204v10h226v-10h40v10h226v-10h204v141H0Z" fill="url(#soil)"/>
+  <path stroke="#d4e4ec" fill="#24465e" stroke-width="2" d="M0 245h204v10h226v-10h40v10h226v-10h204v12H708v12H192v-12H0"/>
+  <path d="M0 245h204v10h226v-10h40v10h226v-10h204" stroke="#ffb436" stroke-width="4" fill="none"/>
+  <use href="#pipe" transform="translate(105 324) scale(.87)"/><use href="#pipe" x="242" y="331"/>
+  <path d="M383 282v87m134-87v87m-145-48h156" stroke="#9db8c7" stroke-dasharray="6 6" opacity=".7"/>
+  <rect x="573" y="287" width="96" height="88" fill="#0b2238" stroke="#abc8d8" stroke-width="4"/>
+  <rect x="584" y="298" width="74" height="66" fill="none" stroke="#abc8d8" stroke-width="2"/>
+  <path d="M585 341h72v22h-72z" fill="#216888"/>
+  <use href="#duct" x="711" y="307"/><use href="#duct" x="805" y="307"/>
+  <text x="450" y="409" fill="#c6d9e4" font-family="sans-serif" font-size="14" text-anchor="middle" letter-spacing="2.5">ILLUSTRATIVE CROSS-SECTION</text>
+</svg>

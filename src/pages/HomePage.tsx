@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
-import { DESIGN_SERVICES, SERVICES } from '../data/consultancyData';
+import { AMARAVATI, DESIGN_SERVICES, SERVICES } from '../data/consultancyData';
 import { HeroSection } from '../components/HeroSection';
 import { Capabilities } from '../components/Capabilities';
 import { AboutOverview, VisionAndMission, WhyVaayu } from '../components/CompanyOverview';
@@ -75,6 +75,23 @@ export function HomePage() {
       <HeroSection />
       <Capabilities />
       <AboutOverview />
+      <section className="border-t border-slate-200 bg-slate-50">
+        <div className="site-wrap grid items-center gap-9 py-14 lg:grid-cols-2 lg:gap-[6%] lg:py-20">
+          <img src="/images/utility-corridor.svg" alt="Illustrative road cross-section showing underground pipes and ducts" loading="lazy" className="w-full rounded-xl max-lg:order-last" />
+          <div>
+            <p className="eyebrow">Ongoing project</p>
+            <h2 className="section-title">Amaravati road network</h2>
+            <p className="mt-4 font-semibold text-amber-800">{AMARAVATI.location}</p>
+            <p className="mt-4 leading-relaxed text-slate-600 sm:text-lg">
+              The proposed design covers water, sewerage, drainage, power and telecom
+              networks along approximately 36 km of roads and utility corridors.
+            </p>
+            <Link to="/projects" className="text-link mt-5">
+              View project scope <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <ServicesOverview />
       <DesignHighlights />
       <WhyVaayu />

@@ -3,7 +3,7 @@ import { FounderLinkedIn } from '../components/CompanyOverview';
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EmailDraft } from '../components/EmailDraft';
-import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
 import { COMPANY, SECTORS, SERVICES } from '../data/consultancyData';
 
 interface FormValues {
@@ -349,6 +349,10 @@ export function ContactPage() {
                   <a href={`mailto:${COMPANY.email}`} className="flex gap-3 [overflow-wrap:anywhere] hover:underline">
                     <Mail className="size-5 shrink-0 text-brand" aria-hidden="true" />
                     {COMPANY.email}
+                  </a>
+                  <a href={`https://${COMPANY.domain}`} className="flex gap-3 hover:underline">
+                    <Globe className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {COMPANY.domain}
                   </a>
                 </address>
                 <div className="mt-8 border-t border-white/20 pt-6">

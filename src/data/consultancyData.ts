@@ -1,12 +1,33 @@
-// Name, address, phone and email match the company letterhead.
 export const COMPANY = {
-  name: 'M/s. Vaayu Rail and Civil Engineering Consultants',
+  name: 'Vaayu Rail and Civil Engineering Consultants',
+  domain: 'vaayuconsultants.com',
+  brochure: '/vaayu-consultants-brochure.pdf',
   founder: 'Tharaka Devi Vara Prasad Doppasani',
   founderLinkedIn: 'https://www.linkedin.com/in/tharak-yadav-doppasani-223961150/',
   address: 'PL No 632, Vasanth Nagar, Kukatpally, Hyderabad, Telangana – 500085, India',
   phone: '+91 7672010608',
   email: 'Vaayurailcivilenggconsultants@gmail.com',
   profile: '/vaayu-company-profile.pdf',
+};
+
+export const AMARAVATI = {
+  location: 'Amaravati Capital City, Andhra Pradesh',
+  title: 'Integrated infrastructure and utility design',
+  summary: 'The project spans approximately 36 km of roads and adjoining utility corridors. The proposed work brings together planning, engineering and detailed design so that pipes, cables and drainage systems fit within the road cross-section.',
+  scope: [
+    'Water supply network design',
+    'Underground sewerage network design',
+    'Stormwater drainage system design',
+    'Roadside utility corridor planning',
+    'Electrical distribution network design',
+    'Street lighting system design',
+    'Telecom and optical fibre cable (OFC) duct network design',
+    'Utility crossings and chambers',
+    'Road cross-sections and utility coordination',
+    'Bill of quantities (BOQ), detailed cost estimates and technical specifications',
+    'Construction drawings and good for construction (GFC) drawings',
+    'Multidisciplinary design coordination and clash detection',
+  ],
 };
 
 export const DESIGN_SERVICES = [

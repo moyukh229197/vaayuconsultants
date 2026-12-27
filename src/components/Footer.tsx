@@ -7,6 +7,7 @@ const companyLinks = [
   { label: 'About Vaayu', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Sectors', to: '/sectors' },
+  { label: 'Projects', to: '/projects' },
   { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -31,9 +32,14 @@ export function Footer() {
               <VaayuLogo />
             </Link>
             <p className="mt-5 max-w-60">{COMPANY.name}</p>
-            <a className="text-link mt-3" href={COMPANY.profile} download>
-              Company profile (PDF) <ArrowDownToLine size={16} aria-hidden="true" />
-            </a>
+            <div className="mt-3 flex flex-col items-start">
+              <a className="text-link" href={COMPANY.brochure} download>
+                Brochure (PDF) <ArrowDownToLine size={16} aria-hidden="true" />
+              </a>
+              <a className="text-link" href={COMPANY.profile} download>
+                Company profile (PDF) <ArrowDownToLine size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
           <div>
             <h2 className="mb-4 text-lg font-semibold text-white">Sectors</h2>
@@ -76,7 +82,8 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 py-5 text-xs text-slate-300">
-          <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {COMPANY.name}</p>
+          <a href={`https://${COMPANY.domain}`} className="hover:text-brand">{COMPANY.domain}</a>
           <p>Infrastructure images are illustrative.</p>
           <a href="#main-content" className="flex min-h-11 items-center gap-2 font-semibold hover:text-brand">
             Back to top <ArrowUp size={16} aria-hidden="true" />
